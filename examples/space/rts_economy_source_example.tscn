@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d207wa4344f4m"]
+
+[ext_resource type="Script" uid="uid://cbqo472a4o600" path="res://rts_framework/economy/rts_economy_source.gd" id="1_4c7yk"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_b48lb"]
+radius = 1.5
+height = 3.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4c7yk"]
+radius = 1.5
+
+[node name="RTSEconomySourceExample" type="StaticBody3D" unique_id=1490267480 groups=["resources"]]
+script = ExtResource("1_4c7yk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=62048045]
+mesh = SubResource("SphereMesh_b48lb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=690916075]
+shape = SubResource("SphereShape3D_4c7yk")

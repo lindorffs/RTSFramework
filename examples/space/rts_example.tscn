@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dpgmogox5tp7h"]
+
+[ext_resource type="PackedScene" uid="uid://cktsi3absvlf4" path="res://rts_framework/player/rts_camera_rig.tscn" id="1_1lmso"]
+[ext_resource type="PackedScene" uid="uid://qkgguawxajk5" path="res://rts_framework/player/rts_player_controller.tscn" id="1_42hox"]
+[ext_resource type="PackedScene" uid="uid://cuuks6amj3aqt" path="res://rts_framework/player/rts_ui.tscn" id="1_t7lns"]
+[ext_resource type="Script" uid="uid://brbypenahc5t2" path="res://examples/space/rts_example.gd" id="1_ydcqx"]
+[ext_resource type="PackedScene" uid="uid://d207wa4344f4m" path="res://examples/space/rts_economy_source_example.tscn" id="5_ydcqx"]
+[ext_resource type="Shader" uid="uid://dm52p1hhk2xwh" path="res://examples/space/assets/shaders/stars.gdshader" id="6_anxws"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lpxul"]
+shader = ExtResource("6_anxws")
+shader_parameter/sky_color = Color(0, 0, 0.02, 1)
+shader_parameter/star_color = Color(0.9, 0.95, 1, 1)
+shader_parameter/layer1_scale = 500.0
+shader_parameter/layer1_intensity = 0.13000000291512
+shader_parameter/layer2_scale = 200.0
+shader_parameter/layer2_intensity = 0.10000000149012
+
+[sub_resource type="Sky" id="Sky_f1f4r"]
+sky_material = SubResource("ShaderMaterial_lpxul")
+
+[sub_resource type="Environment" id="Environment_3ie78"]
+background_mode = 2
+sky = SubResource("Sky_f1f4r")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_anxws"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lpxul"]
+noise = SubResource("FastNoiseLite_anxws")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f1f4r"]
+albedo_color = Color(0.55615187, 0.5451648, 0.06873496, 1)
+emission_enabled = true
+emission = Color(0.8, 0.78431374, 0.101960786, 1)
+emission_energy_multiplier = 0.44
+emission_texture = SubResource("NoiseTexture2D_lpxul")
+
+[sub_resource type="SphereMesh" id="SphereMesh_anxws"]
+material = SubResource("StandardMaterial3D_f1f4r")
+radius = 4.0
+height = 8.0
+radial_segments = 16
+rings = 8
+
+[node name="RTSExample" type="Node3D" unique_id=388141274]
+script = ExtResource("1_ydcqx")
+
+[node name="RTSUI" parent="." unique_id=853237363 instance=ExtResource("1_t7lns")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1785070966]
+environment = SubResource("Environment_3ie78")
+
+[node name="RTSCameraRig" parent="." unique_id=46754813 instance=ExtResource("1_1lmso")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 6.838833, 7.8564334)
+
+[node name="RTSPlayerController" parent="." unique_id=1525404905 node_paths=PackedStringArray("camera_rig", "ui") instance=ExtResource("1_42hox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12665534, 0, 0)
+camera_rig = NodePath("../RTSCameraRig")
+ui = NodePath("../RTSUI")
+
+[node name="SpotLight3D" type="OmniLight3D" parent="." unique_id=1621341572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.132698, 65.9825, 19.120628)
+light_color = Color(1, 1, 0.62352943, 1)
+light_energy = 2.0
+light_indirect_energy = 8.0
+omni_range = 4096.0
+omni_attenuation = 0.1
+omni_shadow_mode = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpotLight3D" unique_id=1818687116]
+gi_mode = 2
+mesh = SubResource("SphereMesh_anxws")
+
+[node name="SpawnPath" type="Node3D" parent="." unique_id=444023240]
+unique_name_in_owner = true
+
+[node name="RTSEconomySourceExample" parent="." unique_id=1490267480 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.20617, 0, 0)
+
+[node name="RTSEconomySourceExample2" parent="." unique_id=663871794 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.20617, -10, 10.344783)
+
+[node name="RTSEconomySourceExample3" parent="." unique_id=1376376843 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.20617, 8, -8.064209)
+
+[node name="RTSEconomySourceExample4" parent="." unique_id=80980246 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.20617, 14, -19.064209)
+
+[node name="RTSEconomySourceExample5" parent="." unique_id=781602634 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.20617, -17, 17.935791)
+
+[node name="RTSEconomySourceExample6" parent="." unique_id=1356388108 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.24295, 110.45384, 38.775692)
+
+[node name="RTSEconomySourceExample7" parent="." unique_id=868263793 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.35974, 100.45384, 49.120476)
+
+[node name="RTSEconomySourceExample8" parent="." unique_id=1634868291 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.06419, 118.45384, 30.711483)
+
+[node name="RTSEconomySourceExample9" parent="." unique_id=864523039 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.40903, 124.45384, 19.711483)
+
+[node name="RTSEconomySourceExample10" parent="." unique_id=524132247 instance=ExtResource("5_ydcqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.40903, 93.45384, 56.711483)

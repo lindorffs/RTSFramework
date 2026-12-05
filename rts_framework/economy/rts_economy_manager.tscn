@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxfdwxyd2v40v"]
+
+[ext_resource type="Script" uid="uid://d16qksnri1njh" path="res://rts_framework/economy/rts_economy_manager.gd" id="1_342xu"]
+
+[node name="RTSEconomyManager" type="Node" unique_id=182401386]
+script = ExtResource("1_342xu")

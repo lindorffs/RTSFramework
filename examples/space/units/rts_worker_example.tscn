@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://de33o3q8osrm5"]
+
+[ext_resource type="Script" uid="uid://dehkhux1b2dj0" path="res://rts_framework/rts_unit.gd" id="1_3exry"]
+[ext_resource type="ArrayMesh" uid="uid://bnxjos4s08eyf" path="res://examples/space/assets/models/SF07.obj" id="2_yw1tx"]
+[ext_resource type="Script" uid="uid://c3jk78ea1lwm8" path="res://rts_framework/rts_production_component.gd" id="3_bw7w7"]
+[ext_resource type="AudioStream" uid="uid://bjthhdm1bs76y" path="res://examples/space/assets/audio/spaceEngineSmall_002.ogg" id="4_58mtp"]
+[ext_resource type="Script" path="res://rts_framework/rts_build_option.gd" id="build_option_script"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2alwe"]
+noise_type = 2
+frequency = 0.0658
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sc2u4"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_2alwe")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58mtp"]
+shading_mode = 2
+albedo_color = Color(0.42186683, 0.6140156, 0.41030806, 1)
+metallic = 1.0
+metallic_specular = 0.29
+metallic_texture = SubResource("NoiseTexture2D_sc2u4")
+metallic_texture_channel = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_twhwq"]
+albedo_color = Color(0.053447366, 0.20769516, 0.21929953, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cimi"]
+albedo_color = Color(0.5081993, 0.44486156, 0.18632421, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4y1u"]
+size = Vector3(1.5675396, 1.1182098, 2.4124775)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw7w7"]
+emission_enabled = true
+emission = Color(0.9872195, 0.9872194, 0.9872194, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yw1tx"]
+material = SubResource("StandardMaterial3D_bw7w7")
+top_radius = 0.0
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yw1tx"]
+radius = 1.4688921
+
+[sub_resource type="Resource" id="RTSBuildOption_1"]
+script = ExtResource("build_option_script")
+action_name = "build_command_ship"
+scene_path = "uid://d20sawm5fana4"
+credit_cost = 400
+build_time = 20.0
+
+[sub_resource type="Resource" id="RTSBuildOption_2"]
+script = ExtResource("build_option_script")
+action_name = "build_carrier"
+scene_path = "uid://desy1dcuat2pe"
+credit_cost = 250
+build_time = 20.0
+
+[node name="RTSWorkerExample" type="CharacterBody3D" unique_id=1025877789 groups=["units"]]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_3exry")
+available_actions = {
+"build": "TARGETED",
+"gather": "TARGETED",
+"move": "TARGETED",
+"patrol": "TARGETED"
+}
+
+[node name="EngineNoise" type="AudioStreamPlayer3D" parent="." unique_id=1010055955]
+stream = ExtResource("4_58mtp")
+volume_db = -20.0
+unit_size = 2.0
+autoplay = true
+parameters/looping = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1700114315]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0, 0)
+mesh = ExtResource("2_yw1tx")
+surface_material_override/0 = SubResource("StandardMaterial3D_58mtp")
+surface_material_override/1 = SubResource("StandardMaterial3D_twhwq")
+surface_material_override/2 = SubResource("StandardMaterial3D_7cimi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310421587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012346327, 0.24097443, 0.1578703)
+shape = SubResource("BoxShape3D_k4y1u")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=1370944803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3632905, 0)
+visible = false
+mesh = SubResource("CylinderMesh_yw1tx")
+
+[node name="NeighborDetector" type="Area3D" parent="." unique_id=2064375162]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NeighborDetector" unique_id=238647240]
+shape = SubResource("SphereShape3D_yw1tx")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1792252756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0141586065, 0, 4.4509916)
+
+[node name="ProductionComponent" type="Node" parent="." unique_id=790841469 node_paths=PackedStringArray("spawn_point")]
+script = ExtResource("3_bw7w7")
+build_options = Array[ExtResource("build_option_script")]([SubResource("RTSBuildOption_1"), SubResource("RTSBuildOption_2")])
+spawn_point = NodePath("../SpawnPoint")

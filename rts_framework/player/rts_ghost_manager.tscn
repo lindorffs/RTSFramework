@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://quxd83ugkmp4"]
+
+[ext_resource type="Script" uid="uid://r5t66hda0p8t" path="res://rts_framework/player/rts_ghost_manager.gd" id="1_r1fi0"]
+
+[node name="RTSGhostManager" type="Node3D" unique_id=258984524]
+script = ExtResource("1_r1fi0")

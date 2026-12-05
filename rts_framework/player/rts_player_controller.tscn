@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://qkgguawxajk5"]
+
+[ext_resource type="Script" uid="uid://daoa5ne60nfwr" path="res://rts_framework/player/rts_player_controller.gd" id="1_uqkxx"]
+[ext_resource type="Script" uid="uid://ct7rdna46q6x8" path="res://rts_framework/player/rts_waypoints_visualizer.gd" id="3_4fr8h"]
+[ext_resource type="PackedScene" uid="uid://quxd83ugkmp4" path="res://rts_framework/player/rts_ghost_manager.tscn" id="3_qmnr7"]
+
+[node name="RTSPlayerController" type="Node3D" unique_id=1525404905]
+script = ExtResource("1_uqkxx")
+
+[node name="RTSWaypointsVisualizer" type="MeshInstance3D" parent="." unique_id=2044271509 node_paths=PackedStringArray("player_controller")]
+script = ExtResource("3_4fr8h")
+player_controller = NodePath("..")
+
+[node name="RTSGhostManager" parent="." unique_id=258984524 instance=ExtResource("3_qmnr7")]

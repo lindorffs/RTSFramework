@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dghswv8ktkm43"]
+
+[ext_resource type="Script" path="res://rts_unit.gd" id="1_scikl"]
+[ext_resource type="AudioStream" path="res://spaceEngineSmall_002.ogg" id="2_1ispm"]
+[ext_resource type="ArrayMesh" path="res://SF01.obj" id="3_scikl"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2alwe"]
+noise_type = 2
+frequency = 0.0658
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sc2u4"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_2alwe")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58mtp"]
+shading_mode = 2
+albedo_color = Color(0.42186683, 0.6140156, 0.41030806, 1)
+metallic = 1.0
+metallic_specular = 0.29
+metallic_texture = SubResource("NoiseTexture2D_sc2u4")
+metallic_texture_channel = 4
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tnttt"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_t7kpa"]
+noise = SubResource("FastNoiseLite_tnttt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scikl"]
+albedo_color = Color(0.21176471, 1, 1, 1)
+clearcoat_enabled = true
+refraction_texture = SubResource("NoiseTexture2D_t7kpa")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cimi"]
+albedo_color = Color(0.5081993, 0.44486156, 0.18632421, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4y1u"]
+size = Vector3(2.991455, 1.0227516, 2.809266)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw7w7"]
+emission_enabled = true
+emission = Color(0.9872195, 0.9872194, 0.9872194, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yw1tx"]
+material = SubResource("StandardMaterial3D_bw7w7")
+top_radius = 0.0
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yw1tx"]
+radius = 4.0
+
+[node name="RTSFighterExample" type="CharacterBody3D" unique_id=1025877789 groups=["units"]]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_scikl")
+max_speed = 15.0
+acceleration = 6.0
+rotation_speed = 7.0
+available_actions = {
+"move": "TARGETED",
+"patrol": "TARGETED"
+}
+
+[node name="EngineNoise" type="AudioStreamPlayer3D" parent="." unique_id=1010055955]
+stream = ExtResource("2_1ispm")
+volume_db = -20.0
+unit_size = 2.0
+autoplay = true
+parameters/looping = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1700114315]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0, 0)
+mesh = ExtResource("3_scikl")
+surface_material_override/0 = SubResource("StandardMaterial3D_58mtp")
+surface_material_override/1 = SubResource("StandardMaterial3D_scikl")
+surface_material_override/2 = SubResource("StandardMaterial3D_7cimi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310421587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21311152, 0)
+shape = SubResource("BoxShape3D_k4y1u")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=1370944803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3632905, 0)
+visible = false
+mesh = SubResource("CylinderMesh_yw1tx")
+
+[node name="NeighborDetector" type="Area3D" parent="." unique_id=2064375162]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NeighborDetector" unique_id=238647240]
+shape = SubResource("SphereShape3D_yw1tx")

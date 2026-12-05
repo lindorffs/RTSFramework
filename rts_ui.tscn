@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bb63pjuo2xpu3"]
+
+[ext_resource type="Script" path="res://rts_ui.gd" id="1_vt60n"]
+
+[node name="RTSUI" type="CanvasLayer" unique_id=853237363]
+script = ExtResource("1_vt60n")
+
+[node name="SelectionBox" type="ColorRect" parent="." unique_id=397142204]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0, 1, 0, 0.2509804)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1820064512]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -115.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2078029992]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=88549455]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=189338695]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1369936984]
+layout_mode = 2
+text = "C:"
+
+[node name="CreditDisplay" type="Label" parent="Panel/MarginContainer/HBoxContainer/HBoxContainer" unique_id=819094304]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1958245799]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/HBoxContainer/HBoxContainer2" unique_id=242535306]
+layout_mode = 2
+text = "P:"
+
+[node name="SupplyDisplay" type="Label" parent="Panel/MarginContainer/HBoxContainer/HBoxContainer2" unique_id=1071397599]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="MaxSupplyDisplay" type="Label" parent="Panel/MarginContainer/HBoxContainer/HBoxContainer2" unique_id=411006569]
+unique_name_in_owner = true
+layout_mode = 2
+text = "/100"
